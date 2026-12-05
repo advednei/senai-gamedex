@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enciclopédia GameDex com dados reais da CheapShark.">
+  <title>GameDex | Enciclopédia</title>
+  <link rel="stylesheet" href="css/enciclopedia.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/enciclopedia.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navegação principal">
+      <a class="brand" href="./enciclopedia.html" aria-label="GameDex - Enciclopédia">
+        <span class="brand-icon" aria-hidden="true">◉</span>
+        <span>GameDex</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Início</a>
+        <span aria-hidden="true">·</span>
+        <a href="./jogar.html">Jogar</a>
+        <span aria-hidden="true">·</span>
+        <a class="active" href="./enciclopedia.html" aria-current="page">Enciclopédia</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <h1 id="page-title">Enciclopédia de Jogos</h1>
+      <p>Explore clássicos e descubra novos títulos.</p>
+    </section>
+
+    <section class="catalog" aria-label="Catálogo de jogos">
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="search-input">Pesquisar pelo nome do jogo</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" name="title" type="search" placeholder="Pesquisar pelo nome do jogo..." autocomplete="off">
+        </div>
+        <button class="button-search" type="submit">Pesquisar</button>
+      </form>
+
+      <div class="quick-search" aria-label="Pesquisas rápidas">
+        <button type="button" class="quick-button active" data-title="">Todos</button>
+        <button type="button" class="quick-button" data-title="Carmageddon">Carmageddon</button>
+        <button type="button" class="quick-button" data-title="Doom">Doom</button>
+        <button type="button" class="quick-button" data-title="Quake">Quake</button>
+        <button type="button" class="quick-button" data-title="Tomb Raider">Tomb Raider</button>
+        <button type="button" class="quick-button" data-title="Need for Speed">Need for Speed</button>
+        <button type="button" class="quick-button" data-title="Half-Life">Half-Life</button>
+      </div>
+
+      <div id="status-region" aria-live="polite"></div>
+      <div id="game-grid" class="game-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-icon" aria-hidden="true">▱</span>
+    <span>Fonte de dados: <a href="https://www.cheapshark.com/" target="_blank" rel="noopener noreferrer">CheapShark API</a></span>
+  </footer>
+
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <button id="dialog-close" class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
